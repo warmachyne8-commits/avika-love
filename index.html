@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      font-family: 'Segoe UI', cursive;
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.45);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 650px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      margin-bottom: 10px;
+      color: #ffdde1;
+    }
+
+    h2 {
+      font-size: 1.6em;
+      margin-bottom: 25px;
+      color: #ffd1dc;
+    }
+
+    p {
+      font-size: 1.15em;
+      line-height: 1.8;
+      margin: 12px 0;
+    }
+
+    .shayari {
+      margin-top: 25px;
+      font-style: italic;
+      color: #ffe6eb;
+    }
+
+    .heart {
+      font-size: 3em;
+      margin: 20px 0;
+      animation: beat 1.2s infinite;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1em;
+      background: #ff5e78;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    button:hover {
+      background: #ff2e63;
+      transform: scale(1.08);
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: floatUp 8s linear infinite;
+      color: rgba(255,255,255,0.7);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  @keyframes wave {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .final-buttons {
+      margin-top: 25px;
+    }
+
+    .final-buttons button {
+      margin: 10px;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 1em;
+    }
+
+</style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="palpal.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="card">
+    <h1>Hey Avika… Suno Na ❤️</h1>
+    <h2>Ye Page Sirf Tumhare Liye Hai, Avika 🌹</h2>
+
+    <p>
+      Shayad tumhe idea bhi na ho, <br>
+      lekin main har din tumhe soch kar muskura deta hoon.
+    </p>
+
+    <p>
+      Tumhari ek smile… <br>
+      aur mera poora din special ban jaata hai.
+    </p>
+
+    <div class="shayari">
+      <p>
+        “Tumhe dekh kar dil ne ek baat seekhi hai, <br>
+        chup rehna bhi kabhi-kabhi mohabbat hoti hai.”
+      </p>
+      <p>
+        “Bohot shy hoon main kehne mein, <br>
+        par sach ye hai… mujhe tumse bohot zyada crush hai.”
+      </p>
+      <p>
+        “Agar tum haan kaho, <br>
+        toh main har din tumhe khush rakhne ki koshish karunga.”
+      </p>
+    </div>
+
+    <div class="heart">💖</div>
+
+    <p>
+      Toh aaj dil se pooch kar keh raha hoon… <br>
+      <strong>Avika, kya tum meri life ka sabse khoobsurat hissa banogi?</strong>
+    </p>
+
+    <div id="surprise" style="display:none; margin-top:20px;">
+      <h2>Surprise For You 🎁</h2>
+      <p>
+        Avika, agar tumne yahan tak padh liya… <br>
+        toh samajh lo, mera dil ab tumhara ho chuka hai ❤️
+      </p>
+      <p class="shayari">
+        “Pal pal dil ke paas tum rehti ho, <br>
+        har saans mein bas tum hi mehsoos hoti ho.”
+      </p>
+      <div id="typing" style="font-size:1.6em; margin-top:20px; color:#ffdde1;"></div>
+      <div id="monster" style="font-size:3em; margin-top:15px; animation: wave 1.5s infinite;">👾</div>
+      <p style="opacity:0.9;">(Cute monster tumhe hello keh raha hai 👋)</p>
+    </div>
+
+    <button onclick="showLove()">Haan 💕</button>
+    <div id="burst"></div>
+  </div>
+
+  <div class="floating-hearts">
+    <span style="left: 10%; animation-delay: 0s;">❤️</span>
+    <span style="left: 30%; animation-delay: 2s;">💖</span>
+    <span style="left: 50%; animation-delay: 4s;">💕</span>
+    <span style="left: 70%; animation-delay: 1s;">❤️</span>
+    <span style="left: 90%; animation-delay: 3s;">💘</span>
+  </div>
+
+  <script>
+    function showLove() {
+      document.getElementById('surprise').style.display = 'block';
+      alert('Avika ❤️
+Tumhari haan ne mera dil jeet liya!');
+    }
+        const text = "I Love You Avika ❤️";
+      let i = 0;
+      const typingDiv = document.getElementById('typing');
+      const typingInterval = setInterval(() => {
+        if (i < text.length) {
+          typingDiv.innerHTML += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(typingInterval);
+        }
+      }, 120);
+
+      // Heart burst animation
+      for (let j = 0; j < 20; j++) {
+        const heart = document.createElement('span');
+        heart.innerHTML = '❤️';
+        heart.style.position = 'fixed';
+        heart.style.left = (window.innerWidth / 2) + 'px';
+        heart.style.top = (window.innerHeight / 2) + 'px';
+        heart.style.fontSize = '20px';
+        heart.style.animation = `floatUp ${Math.random()*2+2}s linear forwards`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
+
